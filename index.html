@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Carta para ti</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --vino-oscuro:#2b0012;
+  --vino:#4b0e1f;
+  --vino-claro:#7a1e3a;
+  --accent:#ffb6c1;
+  --blanco:#fff;
+}
+
+*{box-sizing:border-box;}
+html,body{height:100%; margin:0;}
+body{
+  font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+  color:var(--blanco);
+  background:
+    radial-gradient(circle at 30% 20%, #ffd6e0, transparent 50%),
+    radial-gradient(circle at 80% 80%, #ff9fb3, transparent 40%),
+    linear-gradient(160deg, #7a1e3a, #ff5c8d);
+  overflow:hidden;
+}
+
+.hearts{
+  position:fixed; inset:0; pointer-events:none; z-index:0;
+  overflow:hidden;
+}
+.heart{
+  position:absolute; top:-10vh;
+  font-size:14px; opacity:.75; filter:drop-shadow(0 4px 6px #0006);
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{ transform:translateY(120vh) rotate(360deg); opacity:.95 }
+}
+
+.wrap{
+  position:relative; z-index:2; height:100%; display:grid;
+  place-items:center; padding:1.25rem;
+}
+.card{
+  width:min(680px, 92vw);
+  background:linear-gradient(180deg,#ffffff08,#00000022);
+  border:1px solid #ffffff22;
+  border-radius:24px; padding:22px;
+  box-shadow:0 20px 60px #0008, inset 0 1px 0 #ffffff22;
+  backdrop-filter: blur(6px);
+}
+.header{
+  text-align:center; margin-bottom:12px;
+}
+.header h1 {
+  font-family: "Franklin Gothic Medium", cursive;
+  font-size: clamp(15px, 5vw, 25px);
+  line-height: 1;
+  margin: .2em 0 .35em;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.533);
+}
+
+.envelope{
+  position:relative;
+  width:min(500px, 90vw);
+  height:280px;
+  margin:20px auto;
+  perspective:1200px;
+}
+
+.env-body{
+  position:absolute; inset:0;
+  border-radius:18px;
+  background:linear-gradient(180deg,#fff0f4,#ffc5d1 60%,#ff9fb3);
+  border:2px solid #ffd6df;
+  box-shadow:0 10px 28px #0005, inset 0 1px 0 #fff6;
+  overflow:hidden;
+}
+
+.env-flap{
+  position:absolute; inset:0;
+  clip-path:polygon(0 0, 100% 0, 50% 65%);
+  background:linear-gradient(180deg,#ffb5c4,#ff9fb2);
+  border-top-left-radius:18px; border-top-right-radius:18px;
+  transform-origin:top center;
+  transition: transform 1s cubic-bezier(.19,1,.22,1), box-shadow 1s;
+  box-shadow: inset 0 -2px 6px #0003;
+  z-index:2;
+}
+
+.envelope.open .env-flap {
+  transform: rotateX(-180deg);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.seal {
+  position: absolute;
+  top: 130px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 70px;
+  background: #b30e35;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 3;
+}
+.seal.hide {
+  opacity: 0;
+  transform: scale(0.3);
+}
+
+.btn-open {
+  position: absolute;         
+  top: calc(100% + 30px);      
+  left: 50%;                   
+  transform: translateX(-50%);
+  padding: 0.8rem 1.2rem;
+  border-radius: 999px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(180deg, #fff, #ffd7e0);
+  color: #7a1e3a; 
+  box-shadow: 0 10px 24px #0005;
+  transition: 0.25s;
+  z-index: 4;
+}
+
+.paper {
+  position: absolute;
+  top: 290%; 
+  left: 50%;       
+  transform: translate(-50%, -50%) scale(0.8); 
+  width: 90%;
+  max-height: 86vh;
+  opacity: 0;
+  color: #4b2a1e;
+
+  background-color: #fdf6e3; 
+  background-image: 
+    linear-gradient(0deg, rgba(0,0,0,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.02) 1px, transparent 1px),
+    radial-gradient(rgba(0,0,0,0.03) 1px, transparent 1px);
+  background-size: 3px 3px, 3px 3px, 10px 10px; 
+  
+  border-radius: 0; 
+  border: 1px solid #e0d4c0;
+  padding: 25px;
+  box-shadow:
+    0 5px 15px rgba(0,0,0,0.2),
+    inset 0 1px 0 #ffffff50,
+    inset 0 -1px 0 #dcd0b0;
+
+  transition: transform 0.7s ease, opacity 0.7s ease;
+  overflow:auto;
+  z-index:1;
+}
+
+.envelope.open .paper {
+  transform: translate(-50%, -150%) scale(1);
+  opacity: 1;
+  z-index:2;
+}
+
+.paper h2 {
+  font-family: "Great Vibes", cursive;
+  color: #7a1e3a; 
+  font-size: clamp(28px, 5vw, 48px); 
+  margin: .1em 0 .2em;
+  text-align: left; 
+}
+.paper p { 
+  font-size: 14px; 
+  line-height: 1.8; 
+  margin: .5em 0;
+  text-align: left;  
+}
+.signature { 
+  margin-top: 1rem; 
+  font-weight: 700; 
+  color: #7a1e3a;
+  text-align: left;
+}
+
+.controls{
+  position:fixed; right:14px; bottom:14px; z-index:20;
+  display:flex; gap:.6rem; flex-wrap:wrap;
+}
+.pill{
+  border:none; border-radius:999px; padding:.65rem 1rem; cursor:pointer;
+  background:#ffffff; color:#6c1230; font-weight:700;
+  box-shadow:0 10px 24px #0007;
+}
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="wrap">
+  <div class="card">
+    <div class="header">
+      <h1>Para mi amor Sonia, con todo mi corazón 💌</h1>
+    </div>
+
+    <div class="envelope" id="envelope">
+      <div class="env-body"></div>
+      <div class="seal" id="seal">🤍</div>
+      <div class="env-flap" id="flap"></div>
+
+      <article class="paper">
+        <h2>Mi princesa! </h2>
+        <p>Desde que entraste en mi vida, todo ha sido diferente para has llevado mi vida a un punto donde no habia estado han sido dias muy, muy buenos y han sido dias malos, hemos pasado por muchas cosas han sido dificiles y siguen saliendo cosas complicadas a los ojos de cada uno, yo espero que este tipo de cosas nos enseñen a ser mejores siempre y crecer como pareja que es lo que necesitamos sin que nos gane y espero mucho eso que no, nos gane el hacer daño por hacer no quiero una relacion como me has llegado a contar que pasaba, solo quiero llegar a ser lo que debemos ser el uno para el otro sin dañarnos mas, escuchandonos, comprendiendonos, entendiendonos que es lo mas importante, a pesar de todas las malas rachas que hemos tenido para mi es muy duro perderte tienes muchas cosas que me gustan una manera muy extraña de querer pero sabes demostrar muy, muy a tu manera quiza no es el lenguaje que yo mas prefiero porque te lo he dicho si he sentido que en mi necesidades me falta mas atencion tuya, pero tambien me doy cuenta que a tu manera me demuestras y aunque eres aveces algo fria en la manera que dices las cosas me gusta cuando desmuetras, para mi es tan rico sentir tus manos por mi cara, por mis brazos simplemente sentir como tus manos pasan por mi piel, es tan hermoso sentirte imagina como me pones cuando estamos en cama y esa conexion que tenemos esa intimidad de solo estar tu y yo conectando reafirmando lo que sentimos el uno por el otro, el deseo de tenernos, besarnos, en mi caso oler tu aroma sentirlo, escuchar tu hermosa voz, te he dicho que de verdad me gustas mucho si te reclamo muchas cosas porque no me gusta que la gente piense que tiene chance contigo soy muy envidioso con mi pareja pero no lo hago con el afan de molestarte solo quiero que sepan que tu no estas para cualquier pendejo que se acerque. </p>
+        <p>Eres mi compañera, has estado en momentos duros dandome tus palabras me has hecho verunas cosas diferentes hacia mi papá que es donde tenia mas conflicto con él, tambien aunque a veces eres algo dura cuando te expresas hacia mi hermana y mi mamá que si no me gusta mucho pero entiendo lo que intentas decirme y creo que hay si pensamos igual, pero ha sido tiempo donde me ha gustado mucho lo hemos vivido, espero que todo esto que te digo lo sientas en cada abrazo y beso que te doy para mi tu eres mi niña porque apesar de que eres mas grande que yo y eres una adulta para mi eres mi niña yo creo que es parte de un hombre ver a su mujer de una manera de protegerla y cuidarla yo se que la he cagado y no ha sido con intension de hacerlo y obvio quiero que los dos tengamos confianza en lo que nos decimos y de verdad tener mucho entendimiento y comprension por los dos lados ya no quiero sentir que lo que te digo es cosas no grave o que estoy loco, solo quiero que me entiendas como yo lo hago en cada momento de error</p>
+        <p>Te miro en mi vida y quiero que estes en mi vida, te pienso tanto teniendo nuestro rinconsito, durmiendo juntos todos los dias, haciendo lo que no podemos hacer tan seguido pero haciendo que valga la pena esperar a que estemos en ese momento, tu me llenaste la idea de querer tener un hijo contigo la verdad si te imagino con panza y todo pero yo se que es mas complicado para ti y no quiero ponerte en riesgo aparte que ya no quieres pero si estoy muy decidido en querer que tu seas mi compañera, mi pareja de vida el amor de mi vida, lo que hiciste hoy de jalarme al comedor me gusto porque me gusta tener tiempo contigo pequeña me haces falta cuando no te tengo presente y escucharte en las noches es para mi algo tan rico e importante sentir como si estuvieras junto a mí.
+            <br>Espero te haya gustado quiza hubieses preferido la carta en fisico pero te escribi con mucho amor hermosa ❤️<br>
+        </p>
+        <p class="signature">Con mucho amor, Te amo mi princesa ❤️</p>
+      </article>
+    </div>
+
+    <button class="btn-open" id="openBtn" type="button">Abrir carta</button>
+  </div>
+</div>
+
+<div class="controls">
+  <button class="pill" id="closeBtn" type="button" style="display:none">✖ Cerrar</button>
+</div>
+
+<script>
+(function heartsRain(){
+  const container = document.getElementById('hearts');
+  const symbols = ['💗'];
+  const N = 28;
+  for(let i=0;i<N;i++){
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    const left = Math.random()*100;
+    const duration = 6 + Math.random()*8;
+    const delay = Math.random()*6;
+    const size = 14 + Math.random()*24;
+    h.style.left = left + 'vw';
+    h.style.animationDuration = duration + 's';
+    h.style.animationDelay = delay + 's';
+    h.style.fontSize = size + 'px';
+    container.appendChild(h);
+    h.addEventListener('animationend', ()=>{
+      h.style.animationDelay = (Math.random()*4)+'s';
+      h.style.animationDuration = (6 + Math.random()*8)+'s';
+      h.style.left = (Math.random()*100)+'vw';
+      h.style.fontSize = (14 + Math.random()*24)+'px';
+      h.style.animationName = 'none';
+      void h.offsetWidth;
+      h.style.animationName = 'fall';
+    });
+  }
+})();
+
+const envelope = document.getElementById("envelope");
+const openBtn = document.getElementById("openBtn");
+const closeBtn = document.getElementById("closeBtn");
+const seal    = document.getElementById("seal");
+
+openBtn.addEventListener("click", ()=>{
+  seal.classList.add("hide");
+  envelope.classList.add("open");
+  openBtn.style.display = "none"; 
+  closeBtn.style.display="inline-flex"; 
+});
+
+closeBtn.addEventListener("click", ()=>{
+  envelope.classList.remove("open");
+  seal.classList.remove("hide");
+  closeBtn.style.display="none"; 
+  openBtn.style.display = "inline-block"; 
+});
+</script>
+</body>
+</html>
